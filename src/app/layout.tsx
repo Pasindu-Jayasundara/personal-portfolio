@@ -9,14 +9,14 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: "Pasindu Jayasundara | Portfolio",
-  description: "Full-Stack Software Engineer & Microsoft Student Ambassador Portfolio",
+  description: "Pasindu Jayasundara is a Full-Stack Software Engineer and Microsoft Student Ambassador, building web, mobile, backend, and cloud systems.",
 };
 
 export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#020617" },
+    { media: "(prefers-color-scheme: light)", color: "#f8fafc" },
+    { media: "(prefers-color-scheme: dark)", color: "#050816" },
   ],
 };
 
@@ -39,3 +39,4 @@ export default function RootLayout({
     </html>
   );
 }
+

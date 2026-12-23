@@ -46,8 +46,8 @@ const FloatingObjects = () => {
               <octahedronGeometry args={[0.4]} />
             )}
             <meshStandardMaterial
-              color={i % 2 === 0 ? "#7342E2" : "#00F2FE"}
-              emissive={i % 2 === 0 ? "#7342E2" : "#00F2FE"}
+              color={i % 2 === 0 ? "#7342E2" : "#22D3EE"}
+              emissive={i % 2 === 0 ? "#7342E2" : "#22D3EE"}
               emissiveIntensity={0.5}
               transparent
               opacity={0.6}
@@ -61,24 +61,16 @@ const FloatingObjects = () => {
 
 const InteractiveCore = () => {
   const groupRef = useRef<THREE.Group>(null);
-  const { mouse, viewport } = useThree();
 
   useFrame((state) => {
     if (!groupRef.current) return;
-
-    // Follow mouse with some easing
-    const x = (mouse.x * viewport.width) / 2;
-    const y = (mouse.y * viewport.height) / 2;
-
-    groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, x * 0.5 + 2, 0.1);
-    groupRef.current.position.y = THREE.MathUtils.lerp(groupRef.current.position.y, y * 0.5, 0.1);
 
     groupRef.current.rotation.x = state.clock.getElapsedTime() * 0.2;
     groupRef.current.rotation.y = state.clock.getElapsedTime() * 0.3;
   });
 
   return (
-    <group ref={groupRef}>
+    <group ref={groupRef} position={[3.5, 0, 0]}>
       <Float speed={2} rotationIntensity={0.5} floatIntensity={1}>
         <mesh>
           <icosahedronGeometry args={[2, 2]} />
@@ -98,7 +90,7 @@ const InteractiveCore = () => {
         <icosahedronGeometry args={[2, 2]} />
         <meshStandardMaterial
           wireframe
-          color="#00F2FE"
+          color="#22D3EE"
           transparent
           opacity={0.4}
         />
@@ -177,7 +169,7 @@ export default function HeroScene() {
         <color attach="background" args={[isDark ? "#050816" : "#f8fafc"]} />
         <ambientLight intensity={isDark ? 0.5 : 0.82} />
         <pointLight position={[10, 10, 10]} intensity={1} color="#7342E2" />
-        <pointLight position={[-10, -10, -10]} intensity={0.5} color="#00F2FE" />
+        <pointLight position={[-10, -10, -10]} intensity={0.5} color="#22D3EE" />
         <spotLight
           position={[0, 10, 0]}
           intensity={1.5}

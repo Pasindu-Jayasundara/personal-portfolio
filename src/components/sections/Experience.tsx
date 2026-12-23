@@ -110,7 +110,7 @@ const Experience = () => {
           <div className="theme-line absolute left-6 md:left-1/2 top-0 h-full w-1 -translate-x-1/2 rounded-full" />
           <div
             ref={lineRef}
-            className="absolute left-6 md:left-1/2 top-0 h-full w-1 -translate-x-1/2 rounded-full bg-blue-500 origin-top"
+            className="absolute left-6 md:left-1/2 top-0 h-full w-1 -translate-x-1/2 rounded-full bg-purple-500 origin-top"
           />
 
           {/* Items */}
@@ -134,7 +134,7 @@ const Experience = () => {
                           : "md:col-start-3 md:pl-2 md:text-left"
                       }`}
                     >
-                      <h3 className="text-xl sm:text-2xl md:text-3xl font-bold leading-tight text-blue-400">
+                      <h3 className="text-xl sm:text-2xl md:text-3xl font-bold leading-tight text-purple-400">
                         {item.title}
                       </h3>
                       <p className="theme-strong mt-1 text-base sm:text-lg md:text-xl font-semibold">
@@ -163,7 +163,7 @@ const Experience = () => {
                       }}
                       className={`absolute -left-16 top-0 z-10 flex h-12 w-12 items-center justify-center rounded-full border transition-all duration-300 md:static md:col-start-2 md:row-start-1 md:h-14 md:w-14 ${
                         isActive
-                          ? "border-blue-300 bg-blue-600 text-white shadow-[0_0_22px_rgba(37,99,235,0.65)]"
+                          ? "border-purple-300 bg-purple-600 text-white shadow-[0_0_22px_rgba(115,66,226,0.65)]"
                           : "theme-marker"
                       }`}
                     >

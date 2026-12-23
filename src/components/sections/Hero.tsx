@@ -13,14 +13,10 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import Image from "next/image";
+import BrandMark from "../layout/BrandMark";
 
 const HeroScene = dynamic(() => import("../3d/HeroScene"), { ssr: false });
-
-const Logo = ({ fill = "currentColor" }: { fill?: string }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" overflow="visible" viewBox="0 0 256 256">
-    <path d="M 64 128 L 64.5 128 L 32 95 L 0 64 L 0 0 L 64 0 L 128 64 L 128 64.5 L 161 32 L 192 0 L 256 0 L 256 64 L 192 128 L 128 128 L 128 192 L 96 223 L 63.5 256 L 0 256 L 0 192 Z M 256 192 L 224 223 L 191.5 256 L 128 256 L 128 192 L 192 128 L 256 128 Z" fill={fill}/>
-  </svg>
-);
 
 import { NAV_LINKS, PERSONAL_INFO } from "@/constants";
 
@@ -48,7 +44,7 @@ const Hero = () => {
       {/* Navbar */}
       <nav className="relative z-20 max-w-7xl mx-auto px-5 sm:px-8 py-4 sm:py-5 flex items-center justify-between">
         <div className="flex items-center gap-2">
-            <Logo />
+            <BrandMark className="h-8 w-8" />
             <span className="hero-strong font-heading text-xl tracking-tight">PASINDU.J</span>
         </div>
 
@@ -109,7 +105,7 @@ const Hero = () => {
               className="hero-menu fixed right-0 top-0 z-50 w-[min(88vw,360px)] h-[100dvh] p-6 flex flex-col border-l"
             >
               <div className="flex items-center justify-between mb-8">
-                <Logo />
+                <BrandMark className="h-8 w-8" />
                 <button onClick={() => setIsMenuOpen(false)} className="hero-strong">
                   <X size={28} />
                 </button>
@@ -160,15 +156,22 @@ const Hero = () => {
 
       {/* Hero Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 flex flex-col justify-center min-h-[calc(100vh-80px)]">
-        <div className="max-w-[700px] pt-[clamp(40px,8vw,72px)]">
+        <div className="max-w-[700px] pt-[clamp(12px,3vw,28px)]">
           <motion.div
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
-            className="hero-badge inline-flex items-center gap-2 px-3 py-1 rounded-full border backdrop-blur-sm text-xs font-medium tracking-wider mb-6 uppercase"
+            className="hero-badge mb-6 inline-flex items-center gap-3 rounded-lg border px-3 py-1 text-xs font-medium uppercase tracking-wider backdrop-blur-sm"
           >
-            <div className="w-2 h-2 rounded-full bg-[#00F2FE] animate-pulse" />
-            Available for new opportunities
+            <Image
+              src="/images/microsoft-ambassador-badges.png"
+              alt="Microsoft Learn and Student Ambassador badges"
+              width={110}
+              height={40}
+              priority
+              className="h-auto w-[110px] shrink-0 drop-shadow-sm"
+            />
+            <span>Microsoft Student Ambassador</span>
           </motion.div>
 
           <motion.h1
@@ -176,13 +179,12 @@ const Hero = () => {
             initial="hidden"
             animate="visible"
             variants={fadeUp}
-            className="font-heading text-[clamp(2.5rem,8vw,4.5rem)] leading-[0.95] tracking-[-0.03em] mb-8"
+            className="font-heading text-[clamp(2.5rem,8vw,4.5rem)] leading-[1.08] tracking-[-0.03em] mb-12"
           >
             <span className="hero-strong block">Full-Stack</span>
-            <span className="flex items-center gap-4 text-[#7342E2]">
-              Architect <Code size={40} className="hero-faint" />
+            <span className="flex items-center gap-3 text-[#7342E2]">
+              Software Engineer <Code size={32} className="hero-faint" />
             </span>
-            <span className="block opacity-90">& Developer.</span>
           </motion.h1>
 
           <motion.p
@@ -192,7 +194,7 @@ const Hero = () => {
             variants={fadeUp}
             className="hero-muted text-[clamp(1rem,2.5vw,1.25rem)] leading-[1.6] mb-12 border-l-2 border-[#7342E2] pl-6 py-2 max-w-xl"
           >
-            Hi, I&apos;m <span className="hero-strong font-bold">Pasindu Jayasundara</span>. I craft scalable digital ecosystems and immersive 3D interfaces. Bridging the gap between robust backend architecture and fluid frontend experiences.
+            I build reliable, user-focused software and immersive digital experiences.
           </motion.p>
 
           <motion.div
@@ -206,7 +208,7 @@ const Hero = () => {
               href="#projects"
               className="inline-flex items-center justify-between gap-8 bg-[#7342E2] text-white rounded-full px-8 py-5 font-semibold text-[clamp(0.9rem,2vw,1rem)] shadow-[0_4px_24px_rgba(115,66,226,0.4)] hover:scale-[1.04] hover:brightness-110 active:scale-[0.96] transition-all group"
             >
-              <span>Explore My Journey</span>
+              <span>See What I Build</span>
               <ArrowRightCircle size={20} className="group-hover:translate-x-1 transition-transform" />
             </Link>
 
@@ -228,6 +230,7 @@ const Hero = () => {
               ))}
             </div>
           </motion.div>
+
         </div>
       </div>
     </section>

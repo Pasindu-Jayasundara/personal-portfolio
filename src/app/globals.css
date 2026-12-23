@@ -43,18 +43,18 @@
   --hero-canvas-opacity: 1;
   --project-bg: #f8fafc;
   --project-title: #0f172a;
-  --project-title-shadow: 0 0 28px rgba(37, 99, 235, 0.18);
+  --project-title-shadow: 0 0 28px rgba(115, 66, 226, 0.18);
   --project-panel-bg: rgba(255, 255, 255, 0.82);
   --project-panel-border: rgba(15, 23, 42, 0.16);
   --project-panel-title: #0f172a;
   --project-panel-text: rgba(15, 23, 42, 0.76);
-  --project-tag-bg: rgba(37, 99, 235, 0.08);
-  --project-tag-border: rgba(37, 99, 235, 0.18);
-  --project-tag-text: #1e3a8a;
-  --particle-primary: rgba(37, 99, 235, 0.52);
+  --project-tag-bg: rgba(115, 66, 226, 0.08);
+  --project-tag-border: rgba(115, 66, 226, 0.18);
+  --project-tag-text: #5B2FC1;
+  --particle-primary: rgba(115, 66, 226, 0.52);
   --particle-secondary: rgba(115, 66, 226, 0.42);
   --particle-tertiary: rgba(8, 145, 178, 0.38);
-  --glow-shadow: 0 0 24px rgba(37, 99, 235, 0.18);
+  --glow-shadow: 0 0 24px rgba(115, 66, 226, 0.18);
   --card-shadow: 0 18px 48px rgba(15, 23, 42, 0.1);
   color-scheme: light;
 }
@@ -91,7 +91,7 @@
     --hero-canvas-opacity: 1;
     --project-bg: #050816;
     --project-title: #ffffff;
-    --project-title-shadow: 0 0 30px rgba(37, 99, 235, 0.6);
+    --project-title-shadow: 0 0 30px rgba(115, 66, 226, 0.6);
     --project-panel-bg: rgba(0, 0, 0, 0.6);
     --project-panel-border: rgba(255, 255, 255, 0.2);
     --project-panel-title: #ffffff;
@@ -99,10 +99,10 @@
     --project-tag-bg: rgba(255, 255, 255, 0.1);
     --project-tag-border: rgba(255, 255, 255, 0.2);
     --project-tag-text: rgba(255, 255, 255, 0.8);
-    --particle-primary: rgba(96, 165, 250, 0.34);
+    --particle-primary: rgba(167, 139, 250, 0.34);
     --particle-secondary: rgba(115, 66, 226, 0.4);
     --particle-tertiary: rgba(34, 211, 238, 0.3);
-    --glow-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+    --glow-shadow: 0 0 20px rgba(115, 66, 226, 0.3);
     --card-shadow: 0 22px 60px rgba(0, 0, 0, 0.24);
     color-scheme: dark;
   }
@@ -189,7 +189,7 @@ body {
 
 .theme-chip:hover {
   background: var(--color-card-hover);
-  border-color: rgb(59 130 246);
+  border-color: var(--color-accent);
   color: var(--color-strong);
 }
 
@@ -205,11 +205,11 @@ body {
 
 .theme-icon-tile {
   background: var(--color-card-solid);
-  color: rgb(96 165 250);
+  color: #A78BFA;
 }
 
 .group:hover .theme-icon-tile {
-  background: rgb(37 99 235);
+  background: #7342E2;
   color: #ffffff;
 }
 
@@ -383,11 +383,11 @@ body {
 }
 
 .blog-art {
-  background: linear-gradient(135deg, rgba(219, 234, 254, 0.9), rgba(226, 232, 240, 0.95));
+  background: linear-gradient(135deg, rgba(237, 233, 254, 0.9), rgba(221, 208, 255, 0.95));
 }
 
 .blog-art-label {
-  color: rgba(37, 99, 235, 0.18);
+  color: rgba(115, 66, 226, 0.18);
 }
 
 .blog-art-button {
@@ -397,11 +397,11 @@ body {
 
 @media (prefers-color-scheme: dark) {
   .blog-art {
-    background: linear-gradient(135deg, rgba(30, 58, 138, 0.2), #020617);
+    background: linear-gradient(135deg, rgba(91, 47, 193, 0.2), #020617);
   }
 
   .blog-art-label {
-    color: rgba(59, 130, 246, 0.1);
+    color: rgba(115, 66, 226, 0.1);
   }
 
   .blog-art-button {
@@ -428,4 +428,79 @@ body {
   .ambient-particle {
     animation: none;
   }
+
 }
+
+@keyframes session-photo-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.session-photo-track {
+  animation: session-photo-marquee linear infinite;
+}
+
+.feedback-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+}
+
+.feedback-marquee-track,
+.feedback-marquee-group {
+  display: flex;
+  width: max-content;
+  gap: 1rem;
+}
+
+.feedback-marquee-track {
+  animation: feedback-marquee-scroll 48s linear infinite;
+}
+
+.feedback-marquee:hover .feedback-marquee-track,
+.feedback-marquee:focus-within .feedback-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes feedback-marquee-scroll {
+  to {
+    transform: translateX(calc(-50% - 0.5rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feedback-marquee {
+    overflow-x: auto;
+    mask-image: none;
+  }
+
+  .feedback-marquee-track {
+    animation: none;
+  }
+}
+
+.session-flame-tongue {
+  animation: session-flame-dance 1.5s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+@keyframes session-flame-dance {
+  from {
+    opacity: 0.65;
+    transform: scaleY(0.72) skewX(-3deg);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1.08) skewX(3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .session-flame-tongue {
+    animation: none;
+  }
+}
+
+
+

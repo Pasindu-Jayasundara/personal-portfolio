@@ -46,7 +46,7 @@ export const ProjectPath = ({ scrollProgress, isDark, isMobile }: ProjectPathPro
         position: base.clone().add(new Vector3(xOffset, yOffset, zOffset)),
         rotation: [index * 0.37, index * 0.61, index * 0.23] as [number, number, number],
         scale: 0.08 + (index % 5) * 0.035,
-        color: index % 3 === 0 ? "#00F2FE" : index % 3 === 1 ? "#7342E2" : "#3b82f6",
+        color: index % 3 === 0 ? "#22D3EE" : index % 3 === 1 ? "#7342E2" : "#7342E2",
       };
     });
   }, [curve]);
@@ -109,8 +109,8 @@ export const ProjectPath = ({ scrollProgress, isDark, isMobile }: ProjectPathPro
       {/* The Road */}
       <mesh geometry={roadGeometry}>
         <meshStandardMaterial
-            color={isDark ? "#2563eb" : "#60a5fa"}
-            emissive={isDark ? "#1d4ed8" : "#bfdbfe"}
+            color={isDark ? "#7342E2" : "#A78BFA"}
+            emissive={isDark ? "#5B2FC1" : "#DDD0FF"}
             emissiveIntensity={isDark ? 0.5 : 0.18}
             metalness={isDark ? 0.8 : 0.35}
             roughness={isDark ? 0.2 : 0.38}
@@ -123,7 +123,7 @@ export const ProjectPath = ({ scrollProgress, isDark, isMobile }: ProjectPathPro
       {/* Glowing Edges of the Road */}
       <Line
         points={curve.getPoints(100)}
-        color={isDark ? "#7342E2" : "#2563eb"}
+        color={isDark ? "#7342E2" : "#7342E2"}
         lineWidth={5}
         transparent
         opacity={isDark ? 0.8 : 0.55}
@@ -159,7 +159,7 @@ export const ProjectPath = ({ scrollProgress, isDark, isMobile }: ProjectPathPro
         position={curve.getPointAt(currentProgress)}
         intensity={isDark ? 30 : 12}
         distance={30}
-        color="#00F2FE"
+        color="#22D3EE"
       />
 
       {/* The Walking Human Avatar */}
@@ -169,7 +169,11 @@ export const ProjectPath = ({ scrollProgress, isDark, isMobile }: ProjectPathPro
 
       {/* Project Milestones */}
       {PROJECTS.map((project, i) => {
-        const t = 0.2 + (i * 0.22); // Distribute projects along the path
+        const pathStart = 0.16;
+        const pathEnd = 0.84;
+        const t = PROJECTS.length === 1
+          ? 0.5
+          : pathStart + (i / (PROJECTS.length - 1)) * (pathEnd - pathStart);
         const position = curve.getPointAt(t);
         const tangent = curve.getTangentAt(t);
         const side = i % 2 === 0 ? 1 : -1;
@@ -193,7 +197,7 @@ export const ProjectPath = ({ scrollProgress, isDark, isMobile }: ProjectPathPro
           <group key={project.title}>
             <Line
               points={[roadAnchor, panelAnchor]}
-              color={easedFocus > 0.6 ? "#00F2FE" : isDark ? "#334155" : "#94a3b8"}
+              color={easedFocus > 0.6 ? "#22D3EE" : isDark ? "#334155" : "#94a3b8"}
               lineWidth={2}
               transparent
               opacity={easedFocus * (isDark ? 0.6 : 0.5)}
@@ -251,13 +255,13 @@ const HumanModel = ({ scrollProgress }: { scrollProgress: number }) => {
       <group ref={legLRef} position={[-0.1, 0.35, 0]}>
         <mesh position={[0, -0.25, 0]}>
           <boxGeometry args={[0.15, 0.5, 0.15]} />
-          <meshStandardMaterial color="#3b82f6" />
+          <meshStandardMaterial color="#7342E2" />
         </mesh>
       </group>
       <group ref={legRRef} position={[0.1, 0.35, 0]}>
         <mesh position={[0, -0.25, 0]}>
           <boxGeometry args={[0.15, 0.5, 0.15]} />
-          <meshStandardMaterial color="#3b82f6" />
+          <meshStandardMaterial color="#7342E2" />
         </mesh>
       </group>
       {/* Arms */}
@@ -304,13 +308,13 @@ const FinalMilestone = ({ position, isDark }: { position: Vector3; isDark: boole
                 THE JOURNEY CONTINUES...
                 <meshStandardMaterial
                   color={isDark ? "#FFFFFF" : "#0f172a"}
-                  emissive={isDark ? "#00F2FE" : "#7342E2"}
+                  emissive={isDark ? "#22D3EE" : "#7342E2"}
                   emissiveIntensity={isDark ? 12 : 1.8}
                   toneMapped={false}
                 />
             </Text>
         </Float>
-        <pointLight intensity={isDark ? 150 : 45} distance={40} color="#00F2FE" />
+        <pointLight intensity={isDark ? 150 : 45} distance={40} color="#22D3EE" />
     </group>
   );
 };
@@ -354,10 +358,10 @@ const ProjectPanel = ({ position, project, focus, isDark, isMobile }: ProjectPan
         <mesh position={[0, 0, 0.06]}>
             <planeGeometry args={isMobile ? [2.4, 1.3] : [6.8, 4.3]} />
             <meshStandardMaterial
-                color={easedFocus > 0.6 ? "#7342E2" : isDark ? "#3b82f6" : "#bfdbfe"}
+                color={easedFocus > 0.6 ? "#7342E2" : isDark ? "#7342E2" : "#DDD0FF"}
                 transparent
                 opacity={easedFocus * (isDark ? 0.5 : 0.28)}
-                emissive={easedFocus > 0.6 ? "#7342E2" : isDark ? "#3b82f6" : "#bfdbfe"}
+                emissive={easedFocus > 0.6 ? "#7342E2" : isDark ? "#7342E2" : "#DDD0FF"}
                 emissiveIntensity={isDark ? 0.4 + easedFocus * 1.6 : 0.08 + easedFocus * 0.32}
             />
         </mesh>
@@ -378,7 +382,7 @@ const ProjectPanel = ({ position, project, focus, isDark, isMobile }: ProjectPan
               }}
             >
               <h3 className="project-panel-title text-6xl font-bold mb-6 leading-tight">{project.title}</h3>
-              <p className="text-blue-400 font-mono text-2xl mb-4">{project.duration}</p>
+              <p className="text-purple-400 font-mono text-2xl mb-4">{project.duration}</p>
               <p className="project-panel-text text-2xl leading-relaxed mb-10">
                 {project.description}
               </p>

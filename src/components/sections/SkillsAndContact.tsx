@@ -40,7 +40,7 @@ const SkillsAndContact = () => {
   };
 
   return (
-    <section id="skills" className="theme-section-alt relative overflow-hidden py-24 px-6">
+    <section id="skills" className="theme-section relative overflow-hidden border-t border-slate-200/70 py-24 px-6 dark:border-white/10">
       <AmbientParticles count={46} />
       <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20">
 
@@ -48,8 +48,8 @@ const SkillsAndContact = () => {
           <h2 className="text-4xl md:text-5xl font-bold mb-12 text-glow">Expertise & Impact</h2>
 
           <div className="mb-16">
-            <h3 className="text-xl font-semibold mb-8 text-blue-400 font-mono tracking-wider flex items-center gap-3">
-                <span className="w-8 h-px bg-blue-500/30"></span>
+            <h3 className="text-xl font-semibold mb-8 text-purple-400 font-mono tracking-wider flex items-center gap-3">
+                <span className="w-8 h-px bg-purple-500/30"></span>
                 TECHNICAL SKILLS
             </h3>
             <div className="flex flex-wrap gap-3">
@@ -68,8 +68,8 @@ const SkillsAndContact = () => {
           </div>
 
           <div>
-            <h3 className="text-xl font-semibold mb-8 text-blue-400 font-mono tracking-wider flex items-center gap-3">
-                <span className="w-8 h-px bg-blue-500/30"></span>
+            <h3 className="text-xl font-semibold mb-8 text-purple-400 font-mono tracking-wider flex items-center gap-3">
+                <span className="w-8 h-px bg-purple-500/30"></span>
                 VOLUNTEERING
             </h3>
             <div className="space-y-4">
@@ -96,7 +96,7 @@ const SkillsAndContact = () => {
                             required
                             placeholder="John Doe"
                             suppressHydrationWarning
-                            className="theme-input w-full border rounded-2xl px-6 py-4 focus:outline-none focus:border-blue-500 transition-colors"
+                            className="theme-input w-full border rounded-2xl px-6 py-4 focus:outline-none focus:border-purple-500 transition-colors"
                         />
                     </div>
                     <div className="space-y-2">
@@ -107,7 +107,7 @@ const SkillsAndContact = () => {
                             required
                             placeholder="john@example.com"
                             suppressHydrationWarning
-                            className="theme-input w-full border rounded-2xl px-6 py-4 focus:outline-none focus:border-blue-500 transition-colors"
+                            className="theme-input w-full border rounded-2xl px-6 py-4 focus:outline-none focus:border-purple-500 transition-colors"
                         />
                     </div>
                 </div>
@@ -120,7 +120,7 @@ const SkillsAndContact = () => {
                         placeholder="Tell me about your project..."
                         rows={5}
                         suppressHydrationWarning
-                        className="theme-input w-full border rounded-2xl px-6 py-4 focus:outline-none focus:border-blue-500 transition-colors resize-none"
+                        className="theme-input w-full border rounded-2xl px-6 py-4 focus:outline-none focus:border-purple-500 transition-colors resize-none"
                     />
                 </div>
 
@@ -128,7 +128,7 @@ const SkillsAndContact = () => {
                     type="submit"
                     disabled={formStatus === "submitting"}
                     suppressHydrationWarning
-                    className="w-full py-5 bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 dark:disabled:text-white text-white font-bold rounded-2xl transition-all flex items-center justify-center gap-3 shadow-lg shadow-blue-900/20 active:scale-[0.98]"
+                    className="w-full py-5 bg-purple-600 hover:bg-purple-700 disabled:bg-slate-300 dark:disabled:bg-slate-800 disabled:text-slate-500 dark:disabled:text-white text-white font-bold rounded-2xl transition-all flex items-center justify-center gap-3 shadow-lg shadow-purple-900/20 active:scale-[0.98]"
                 >
                     {formStatus === "submitting" ? "SENDING..." : (
                         <>SEND MESSAGE <Send size={20} /></>

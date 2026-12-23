@@ -180,7 +180,7 @@ const Projects = () => {
           <h2 className="project-title text-4xl sm:text-5xl md:text-8xl font-bold uppercase leading-[0.95] md:whitespace-nowrap">
             The Project Journey
           </h2>
-          <p className="text-blue-400 font-mono tracking-[0.18em] uppercase text-[10px] sm:text-xs md:text-lg mt-2 opacity-60 intro-subtitle">
+          <p className="text-purple-400 font-mono tracking-[0.18em] uppercase text-[10px] sm:text-xs md:text-lg mt-2 opacity-60 intro-subtitle">
             My Professional Milestones
           </p>
         </div>
@@ -195,7 +195,7 @@ const Projects = () => {
         >
           <div className="project-panel rounded-2xl border p-4 backdrop-blur-xl">
             <div className="mb-3 flex items-center justify-between gap-3">
-              <span className="text-blue-400 font-mono text-[10px] uppercase tracking-[0.18em]">
+              <span className="text-purple-400 font-mono text-[10px] uppercase tracking-[0.18em]">
                 Project {activeProjectIndex + 1}/{PROJECTS.length}
               </span>
               <span className="project-panel-text shrink-0 text-xs font-medium">
@@ -223,7 +223,7 @@ const Projects = () => {
                 <span
                   key={project.title}
                   className={`h-1 rounded-full transition-colors ${
-                    index === activeProjectIndex ? "bg-blue-500" : "bg-blue-500/20"
+                    index === activeProjectIndex ? "bg-purple-500" : "bg-purple-500/20"
                   }`}
                 />
               ))}
