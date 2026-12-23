@@ -2,6 +2,25 @@ import Link from "next/link";
 import { SESSIONS } from "@/constants";
 import SessionCollection from "@/components/sections/SessionCollection";
 import PortfolioHeader from "@/components/layout/PortfolioHeader";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Past Sessions and Workshops",
+  description: "Explore Pasindu Jayasundara's workshops and talks on Azure, cloud computing, web development, identity, and AI.",
+  alternates: { canonical: "/sessions" },
+  openGraph: {
+    title: "Past Sessions and Workshops | Pasindu Jayasundara",
+    description: "Explore workshops and talks on Azure, cloud computing, web development, identity, and AI.",
+    url: "/sessions",
+    images: ["/images/og-cover.png"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Past Sessions and Workshops | Pasindu Jayasundara",
+    description: "Explore workshops and talks on Azure, cloud computing, web development, identity, and AI.",
+    images: ["/images/og-cover.png"],
+  },
+};
 
 export default function SessionsPage() {
   const pastSessions = SESSIONS.slice(1);

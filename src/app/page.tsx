@@ -12,16 +12,18 @@ import SkillsAndContact from "@/components/sections/SkillsAndContact";
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
-      <Hero />
-      <About />
-      <Experience />
-      <Projects />
-      <GithubProjects />
-      <MicrosoftLearn />
-      <Sessions />
-      <Testimonials />
-      <Blog />
-      <SkillsAndContact />
+      <main>
+        <Hero />
+        <About />
+        <Experience />
+        <Projects />
+        <GithubProjects />
+        <MicrosoftLearn />
+        <Sessions />
+        <Testimonials />
+        <Blog />
+        <SkillsAndContact />
+      </main>
     </div>
   );
 }
