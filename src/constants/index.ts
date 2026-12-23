@@ -141,7 +141,15 @@ export const SESSIONS = [
   }
 ];
 
-export const BLOG_POSTS = [
+export const BLOG_POSTS: {
+  title: string;
+  source: string;
+  cover: string;
+  image: string;
+  excerpt: string;
+  link: string;
+  date?: string;
+}[] = [
   {
     title: "How to Use GraphQL with Supabase",
     source: "LinkedIn Newsletter",

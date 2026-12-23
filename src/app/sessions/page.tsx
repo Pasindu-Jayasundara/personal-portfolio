@@ -28,7 +28,7 @@ export default function SessionsPage() {
   return (
     <div className="theme-section min-h-screen">
       <PortfolioHeader />
-      <main className="px-5 py-16 sm:px-8 sm:py-24">
+      <main className="px-5 pb-16 pt-28 sm:px-8 sm:pb-24 sm:pt-32">
         <div className="mx-auto max-w-7xl">
           <Link href="/#sessions" className="theme-muted mb-10 inline-flex items-center gap-2 text-sm hover:text-purple-400">
             <span aria-hidden="true">&lt;-</span> Back to portfolio

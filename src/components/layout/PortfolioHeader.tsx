@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowRightCircle, Menu, X } from "lucide-react";
@@ -9,11 +9,19 @@ import BrandMark from "./BrandMark";
 
 export default function PortfolioHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hasScrolled, setHasScrolled] = useState(false);
   const pathname = usePathname();
   const siteHref = (href: string) => pathname === "/" ? href : `/${href}`;
 
+  useEffect(() => {
+    const updateHeader = () => setHasScrolled(window.scrollY > 12);
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    return () => window.removeEventListener("scroll", updateHeader);
+  }, []);
+
   return (
-    <header className="relative z-30 border-b border-slate-200/70 bg-white/85 text-slate-900 backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/85 dark:text-white">
+    <header className={`fixed inset-x-0 top-0 z-50 text-slate-900 transition-colors duration-300 dark:text-white ${hasScrolled ? "border-b border-slate-200/70 bg-white/75 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/75" : "border-b border-transparent bg-transparent"}`}>
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 sm:py-5" aria-label="Main navigation">
         <Link href="/#home" className="flex items-center gap-2" aria-label="Pasindu Jayasundara home">
           <BrandMark className="h-8 w-8" />

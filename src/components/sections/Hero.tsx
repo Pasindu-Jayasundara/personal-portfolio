@@ -22,6 +22,14 @@ import { NAV_LINKS, PERSONAL_INFO } from "@/constants";
 
 const Hero = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [hasScrolled, setHasScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateHeader = () => setHasScrolled(window.scrollY > 12);
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    return () => window.removeEventListener("scroll", updateHeader);
+  }, []);
 
   const fadeUp = {
     hidden: { opacity: 0, y: 28 },
@@ -42,7 +50,8 @@ const Hero = () => {
       <HeroScene />
 
       {/* Navbar */}
-      <nav className="relative z-20 max-w-7xl mx-auto px-5 sm:px-8 py-4 sm:py-5 flex items-center justify-between">
+      <nav className={`fixed inset-x-0 top-0 z-50 text-slate-900 transition-colors duration-300 dark:text-white ${hasScrolled ? "border-b border-slate-200/70 bg-white/75 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/75" : "border-b border-transparent bg-transparent"}`} aria-label="Main navigation">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 sm:py-5">
         <div className="flex items-center gap-2">
             <BrandMark className="h-8 w-8" />
             <span className="hero-strong font-heading text-xl tracking-tight">PASINDU.J</span>
@@ -84,6 +93,7 @@ const Hero = () => {
         >
           <Menu size={28} />
         </button>
+        </div>
       </nav>
 
       {/* Mobile Menu */}
@@ -155,10 +165,10 @@ const Hero = () => {
       </AnimatePresence>
 
       {/* Hero Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 flex flex-col justify-center min-h-[calc(100vh-80px)]">
+      <div className="relative z-10 max-w-7xl mx-auto px-5 pt-20 sm:px-8 flex flex-col justify-center min-h-screen">
         <div className="max-w-[700px] pt-[clamp(12px,3vw,28px)]">
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
             className="hero-badge mb-6 inline-flex items-center gap-3 rounded-lg border px-3 py-1 text-xs font-medium uppercase tracking-wider backdrop-blur-sm"
@@ -176,7 +186,7 @@ const Hero = () => {
 
           <motion.h1
             custom={0}
-            initial="hidden"
+            initial={false}
             animate="visible"
             variants={fadeUp}
             className="font-heading text-[clamp(2.5rem,8vw,4.5rem)] leading-[1.08] tracking-[-0.03em] mb-12"
@@ -189,7 +199,7 @@ const Hero = () => {
 
           <motion.p
             custom={1}
-            initial="hidden"
+            initial={false}
             animate="visible"
             variants={fadeUp}
             className="hero-muted text-[clamp(1rem,2.5vw,1.25rem)] leading-[1.6] mb-12 border-l-2 border-[#7342E2] pl-6 py-2 max-w-xl"
@@ -199,7 +209,7 @@ const Hero = () => {
 
           <motion.div
             custom={2}
-            initial="hidden"
+            initial={false}
             animate="visible"
             variants={fadeUp}
             className="flex flex-wrap items-center gap-6"
