@@ -50,11 +50,11 @@ const Hero = () => {
       <HeroScene />
 
       {/* Navbar */}
-      <nav className={`fixed inset-x-0 top-0 z-50 text-slate-900 transition-colors duration-300 dark:text-white ${hasScrolled ? "border-b border-slate-200/70 bg-white/75 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/75" : "border-b border-transparent bg-transparent"}`} aria-label="Main navigation">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 sm:py-5">
+      <nav className={`fixed inset-x-0 top-0 z-50 text-slate-900 transition-colors duration-300 dark:text-white ${hasScrolled ? "border-b border-slate-200/70 bg-white/95 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/95" : "border-b border-transparent bg-transparent"}`} aria-label="Main navigation">
+        <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:min-h-20 sm:px-8 sm:py-5">
         <div className="flex items-center gap-2">
             <BrandMark className="h-8 w-8" />
-            <span className="hero-strong font-heading text-xl tracking-tight">PASINDU.J</span>
+            <span className="hero-strong whitespace-nowrap font-heading text-lg tracking-tight sm:text-xl">PASINDU.J</span>
         </div>
 
         <div className="hidden md:flex items-center gap-8">
@@ -165,23 +165,23 @@ const Hero = () => {
       </AnimatePresence>
 
       {/* Hero Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-5 pt-20 sm:px-8 flex flex-col justify-center min-h-screen">
-        <div className="max-w-[700px] pt-[clamp(12px,3vw,28px)]">
+      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col justify-center px-4 pt-16 sm:px-8 sm:pt-20">
+        <div className="max-w-[700px] -translate-y-16 pt-[clamp(12px,3vw,28px)] sm:-translate-y-8">
           <motion.div
             initial={false}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5 }}
-            className="hero-badge mb-6 inline-flex items-center gap-3 rounded-lg border px-3 py-1 text-xs font-medium uppercase tracking-wider backdrop-blur-sm"
+            className="hero-badge mb-5 inline-flex max-w-full items-center gap-2 rounded-lg border px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.08em] backdrop-blur-sm sm:mb-6 sm:gap-3 sm:px-3 sm:text-xs sm:tracking-wider"
           >
             <Image
               src="/images/microsoft-ambassador-badges.png"
               alt="Microsoft Learn and Student Ambassador badges"
-              width={110}
+              width={90}
               height={40}
               priority
-              className="h-auto w-[110px] shrink-0 drop-shadow-sm"
+              className="h-auto w-[76px] shrink-0 drop-shadow-sm sm:w-[110px]"
             />
-            <span>Microsoft Student Ambassador</span>
+            <span className="min-w-0">Microsoft Student Ambassador</span>
           </motion.div>
 
           <motion.h1
@@ -189,11 +189,11 @@ const Hero = () => {
             initial={false}
             animate="visible"
             variants={fadeUp}
-            className="font-heading text-[clamp(2.5rem,8vw,4.5rem)] leading-[1.08] tracking-[-0.03em] mb-12"
+            className="mb-8 font-heading text-[clamp(2rem,8.2vw,4.5rem)] leading-[1.08] tracking-[-0.04em] sm:mb-12"
           >
             <span className="hero-strong block">Full-Stack</span>
-            <span className="flex items-center gap-3 text-[#7342E2]">
-              Software Engineer <Code size={32} className="hero-faint" />
+            <span className="flex flex-wrap items-center gap-2 text-[#7342E2] sm:flex-nowrap sm:gap-3">
+              Software Engineer <Code size={32} className="hero-faint hidden sm:block" />
             </span>
           </motion.h1>
 
@@ -202,7 +202,7 @@ const Hero = () => {
             initial={false}
             animate="visible"
             variants={fadeUp}
-            className="hero-muted text-[clamp(1rem,2.5vw,1.25rem)] leading-[1.6] mb-12 border-l-2 border-[#7342E2] pl-6 py-2 max-w-xl"
+            className="hero-muted mb-8 max-w-xl border-l-2 border-[#7342E2] py-2 pl-4 text-[clamp(1rem,2.5vw,1.25rem)] leading-[1.6] sm:mb-12 sm:pl-6"
           >
             I build reliable, user-focused software and immersive digital experiences.
           </motion.p>
@@ -212,17 +212,17 @@ const Hero = () => {
             initial={false}
             animate="visible"
             variants={fadeUp}
-            className="flex flex-wrap items-center gap-6"
+            className="mt-12 flex flex-wrap items-center gap-4 sm:mt-8 sm:gap-6"
           >
             <Link
               href="#projects"
-              className="inline-flex items-center justify-between gap-8 bg-[#7342E2] text-white rounded-full px-8 py-5 font-semibold text-[clamp(0.9rem,2vw,1rem)] shadow-[0_4px_24px_rgba(115,66,226,0.4)] hover:scale-[1.04] hover:brightness-110 active:scale-[0.96] transition-all group"
+              className="inline-flex items-center justify-between gap-4 rounded-full bg-[#7342E2] px-6 py-4 text-[clamp(0.9rem,2vw,1rem)] font-semibold text-white shadow-[0_4px_24px_rgba(115,66,226,0.4)] transition-all hover:scale-[1.04] hover:brightness-110 active:scale-[0.96] group sm:gap-8 sm:px-8 sm:py-5"
             >
               <span>See What I Build</span>
               <ArrowRightCircle size={20} className="group-hover:translate-x-1 transition-transform" />
             </Link>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2.5 sm:gap-4">
               {[
                 { icon: Github, href: PERSONAL_INFO.github },
                 { icon: Linkedin, href: PERSONAL_INFO.linkedin },

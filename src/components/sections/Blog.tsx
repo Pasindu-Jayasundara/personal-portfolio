@@ -55,14 +55,14 @@ const Blog = ({ limit = 2, showBrowseLink = true }: { limit?: number; showBrowse
               whileHover={{ x: 5 }}
               transition={{ duration: 0.3 }}
               viewport={{ once: true }}
-              className="group grid grid-cols-[2.5rem_minmax(0,1fr)_auto] items-center gap-4 border-b border-slate-300/50 py-7 sm:grid-cols-[4rem_minmax(0,1fr)_minmax(10rem,0.35fr)_auto] sm:gap-6 dark:border-white/10"
+              className="group grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3 border-b border-slate-300/50 py-6 sm:grid-cols-[4rem_minmax(0,1fr)_minmax(10rem,0.35fr)_auto] sm:items-center sm:gap-6 sm:py-7 dark:border-white/10"
             >
               <span className="hidden font-mono text-lg text-slate-400 transition-colors group-hover:text-purple-500 sm:block">{String(index + 1).padStart(2, "0")}</span>
               <div className="min-w-0">
                 <span className="mb-2 block font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-purple-500 sm:text-xs">
                   {post.source}{post.date ? ` / ${post.date}` : ""}
                 </span>
-                <h3 className="text-xl font-bold leading-snug text-slate-900 transition-colors group-hover:text-purple-600 dark:text-white dark:group-hover:text-purple-300 sm:text-2xl">
+                <h3 className="text-lg font-bold leading-snug text-slate-900 transition-colors group-hover:text-purple-600 dark:text-white dark:group-hover:text-purple-300 sm:text-2xl">
                   {post.title}
                 </h3>
                 <p className="theme-muted mt-2 line-clamp-2 text-sm leading-6">{post.excerpt}</p>

@@ -73,7 +73,7 @@ const Projects = () => {
   const activeProject = PROJECTS[activeProjectIndex];
   const activeMilestone = PROJECT_MILESTONES[activeProjectIndex];
   const activeProjectFocus = Math.max(0, Math.min(1, 1 - Math.abs(scrollProgress - activeMilestone) / 0.24));
-  const showMobileProject = scrollProgress > 0.07 && scrollProgress < 0.95;
+  const showMobileProject = scrollProgress < 0.99;
 
   useLayoutEffect(() => {
     const container = containerRef.current;
@@ -81,6 +81,35 @@ const Projects = () => {
     const canvasContainer = canvasContainerRef.current;
 
     if (!container || !introTitle || !canvasContainer) return;
+
+    if (isMobile) {
+      gsap.set(introTitle, {
+        top: "88px",
+        left: "16px",
+        xPercent: 0,
+        yPercent: 0,
+        y: 0,
+        scale: 1,
+        autoAlpha: 1,
+        transformOrigin: "left top",
+      });
+      gsap.set(canvasContainer, { autoAlpha: 1 });
+
+      const updateMobileProgress = () => {
+        const totalScroll = Math.max(1, container.offsetHeight - window.innerHeight);
+        const progress = gsap.utils.clamp(0, 1, -container.getBoundingClientRect().top / totalScroll);
+        setScrollProgress((current) => Math.abs(current - progress) > 0.002 ? progress : current);
+      };
+
+      updateMobileProgress();
+      window.addEventListener("scroll", updateMobileProgress, { passive: true });
+      window.addEventListener("resize", updateMobileProgress);
+
+      return () => {
+        window.removeEventListener("scroll", updateMobileProgress);
+        window.removeEventListener("resize", updateMobileProgress);
+      };
+    }
 
     const ctx = gsap.context(() => {
       gsap.set(introTitle, {
@@ -110,7 +139,7 @@ const Projects = () => {
           ease: "none",
         })
         .to(introTitle, {
-          top: "40px",
+          top: "112px",
           left: "40px",
           xPercent: 0,
           yPercent: 0,
@@ -149,16 +178,17 @@ const Projects = () => {
     ScrollTrigger.refresh();
 
     return () => ctx.revert();
-  }, []);
+  }, [isMobile]);
 
   return (
-    <section id="projects" ref={containerRef} className="project-shell relative min-h-[700vh]">
+    <section id="projects" ref={containerRef} className="project-shell relative min-h-[500vh] md:min-h-[700vh]">
       <div className="sticky top-0 h-screen w-full z-10 overflow-hidden">
 
         {/* 3D Scene Container */}
         <div ref={canvasContainerRef} className="w-full h-full opacity-0">
           <Canvas
             camera={{ position: [0, 5, 10], fov: isMobile ? 62 : 50 }}
+            dpr={[1, isMobile ? 1.25 : 2]}
             resize={{ scroll: false }}
             style={{ width: '100%', height: '100%' }}
           >
@@ -177,7 +207,7 @@ const Projects = () => {
           ref={introTitleRef}
           className="absolute z-20 pointer-events-none flex max-w-[calc(100vw-32px)] flex-col items-start justify-center"
         >
-          <h2 className="project-title text-4xl sm:text-5xl md:text-8xl font-bold uppercase leading-[0.95] md:whitespace-nowrap">
+          <h2 className="project-title max-w-[calc(100vw-32px)] text-3xl font-bold uppercase leading-[0.98] sm:text-5xl md:max-w-none md:whitespace-nowrap md:text-8xl">
             The Project Journey
           </h2>
           <p className="text-purple-400 font-mono tracking-[0.18em] uppercase text-[10px] sm:text-xs md:text-lg mt-2 opacity-60 intro-subtitle">
@@ -233,7 +263,7 @@ const Projects = () => {
       </div>
 
       {/* Spacer to allow scrolling through the 3D path */}
-      <div className="h-[600vh] pointer-events-none" />
+      <div className="h-[400vh] pointer-events-none md:h-[600vh]" />
     </section>
   );
 };

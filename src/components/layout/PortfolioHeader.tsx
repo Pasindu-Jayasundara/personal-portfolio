@@ -21,7 +21,7 @@ export default function PortfolioHeader() {
   }, []);
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 text-slate-900 transition-colors duration-300 dark:text-white ${hasScrolled ? "border-b border-slate-200/70 bg-white/75 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/75" : "border-b border-transparent bg-transparent"}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 text-slate-900 transition-colors duration-300 dark:text-white ${hasScrolled ? "border-b border-slate-200/70 bg-white/95 shadow-sm backdrop-blur-xl dark:border-white/10 dark:bg-slate-950/95" : "border-b border-transparent bg-transparent"}`}>
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8 sm:py-5" aria-label="Main navigation">
         <Link href="/#home" className="flex items-center gap-2" aria-label="Pasindu Jayasundara home">
           <BrandMark className="h-8 w-8" />
